@@ -248,6 +248,12 @@ PWV3_EstimatePWV(TS, 'pl.xlsx', 'A', 'LICA', DIREC, 0, 2)
 % Figure S3 - TTF Methods Examples
 GenerateFigures('TTF')
 
+% Figure S(TEMP) - TTU Outlier
+TS = arrayfun(@(a) sprintf(['TS_G_' '%d' '_RICA'], a), 1:5, 'UniformOutput', false); %(A)
+DIREC = fullfile(pwd, '20260415_G'); %(A)
+PWV3_EstimatePWV(TS, 'pl.xlsx', 'G', 'RICA', DIREC, 0, 3) %(A)
+GenerateFigures('TTU') %(B)
+
 
 %% FUNCTIONS
 % Ensures data are organised correctly when saved.

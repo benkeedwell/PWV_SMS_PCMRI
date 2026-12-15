@@ -11,7 +11,7 @@ function pat = PATFilterUpstroke(wf, pp, fig)
 % INPUTS
 % wf - Waveforms (NWav NCph)
 % pp - Preprocessing: 0 = Interpolation, 1 = Filtering
-% fig - No figures (0), basic figure (1) or Technical Note figure (2)
+% fig - No figures (0), basic figure (1) or Technical Note figure (2 or 3)
 %-------------------------------------------------------------------------------%
 % OUTPUTS
 % pat - Pulse arrival time for each waveform (1 NWav)
@@ -62,7 +62,7 @@ for i = 1:NWav
     pat(i) = 1 + (x_max_dydx - 1)/interp_factor;
 
     % Figures
-    if any(i == ExWav)
+    if any(i == ExWav) || (i==2 && fig==3)
         if fig == 1
 
             nexttile
@@ -97,7 +97,7 @@ for i = 1:NWav
 
         end
 
-        if fig == 2
+        if fig == 2 || (i==2 && fig==3)
 
             TR = 6.38;
             TE = 3.92;

@@ -12,7 +12,8 @@
 % direc - Directory for TS files (string)
 % save_data - Save PWV file (bool)
 % fig - Generate figures (0 - No Figures, 1 - All Figures, 
-%                         2 - Technical Note Figures)
+%                         2 - Technical Note Figure 3,
+%                         3 - Technical Note Figure S(TEMP))
 %-------------------------------------------------------------------------------%
 % SAVED
 % PWV - Pulse wave velocities
@@ -169,11 +170,21 @@ if fig == 1
         end
     end
 
-elseif fig == 2
+elseif (fig == 2) || (fig == 3)
 
-    % Figure 3: PTT vs Pathlength
-    met = strcmp(Method, 'XCorr 0-80%');
-    pre = strcmp(PrePro, 'Filtered');
+    if fig == 2
+
+        % Figure 3: PTT vs Pathlength
+        met = strcmp(Method, 'XCorr 0-80%');
+        pre = strcmp(PrePro, 'Filtered');
+
+    elseif fig == 3
+
+        % Figure S(TEMP): PTT vs Pathlength for TTU Outlier
+        met = strcmp(Method, 'TTU');
+        pre = strcmp(PrePro, 'Filtered');
+
+    end
 
     figure
     set(gcf, 'WindowState', 'maximized');
@@ -183,14 +194,20 @@ elseif fig == 2
         plot(pl, fit_param(k,met,pre,1)*pl + fit_param(k,met,pre,2), 'Color', clr_set(k,:), 'LineWidth', 1.5)
     end
     xlabel('Pathlength (mm)')
-    xlim([-20, pl(end)+20])
     xticks(0:25:pl(end)+20)
     xline(pl, '--', 'LineWidth', 1, 'Alpha', 1)
     ylabel('Pulse Transit Time (ms)')
+    if fig == 2
+        xlim([-20, pl(end)+20])
+        ylim([-2, 14])
+    elseif fig == 3
+        xlim([-10, pl(end)+10])
+        ylim([-5, 55])
+    end
     pbaspect([1,1,1]);
     fontsize(28, 'points')
     ax = gca;
     ax.LineWidth = 3.0;
     box on;
 
- end
+end

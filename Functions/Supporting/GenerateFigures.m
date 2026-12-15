@@ -5,7 +5,7 @@
 % Generate requested figure for paper.
 %-------------------------------------------------------------------------------%
 % INPUTS
-% fig - Requested figure ('TOF', 'Waveforms', 'PTT', 'Perc', 'TTF') (string)
+% fig - Requested figure ('TOF', 'Waveforms', 'PTT', 'Perc', 'TTF', 'TTU') (string)
 %-------------------------------------------------------------------------------%
 
 function GenerateFigures(fig)
@@ -21,11 +21,11 @@ if strcmp(fig, 'TOF')
     sli = [33, 80, 127, 175, 222];
 
     clr = [0.0902 0.4667 0.7019  % Blue
-        0.9608 0.4980 0.1373  % Orange
-        0.2706 0.6275 0.3333  % Green
-        0.9412 0.2314 0.1255  % Red
-        0.6000 0.3020 0.6392  % Purple
-        ];
+           0.9608 0.4980 0.1373  % Orange
+           0.2706 0.6275 0.3333  % Green
+           0.9412 0.2314 0.1255  % Red
+           0.6000 0.3020 0.6392  % Purple
+          ];
 
     figure
     set(gcf, 'WindowState', 'maximized');
@@ -107,5 +107,14 @@ if strcmp(fig, 'TTF')
     PATFilterTangents(ts_phs, 1, 20, 80, [], 1, 3);
 
     PATFilterTangents(ts_phs, 1, 20, 80, 30, 1, 3);
+
+end
+
+% Figure S(TEMP)(B): TTU Outlier
+if strcmp(fig, 'TTU')
+
+    load('20260415_G/TS_G_4_RICA.mat', 'ts_phs')
+
+    PATFilterUpstroke(ts_phs, 1, 3);
 
 end
