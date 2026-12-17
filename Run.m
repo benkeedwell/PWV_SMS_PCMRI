@@ -254,6 +254,9 @@ DIREC = fullfile(pwd, '20260415_G'); %(A)
 PWV3_EstimatePWV(TS, 'pl.xlsx', 'G', 'RICA', DIREC, 0, 3) %(A)
 GenerateFigures('TTU') %(B)
 
+% Figure S(TEMP) - TTF Sliding Window Sensitivity
+GenerateFigures('Window')
+
 
 %% FUNCTIONS
 % Ensures data are organised correctly when saved.
